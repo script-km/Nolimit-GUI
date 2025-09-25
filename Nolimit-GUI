@@ -1,0 +1,96 @@
+-- Purple Reyfield-style GUI (Medium Size GUI, Small Circle)
+-- Put this LocalScript in StarterPlayerScripts
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local CoreGui = game:GetService("CoreGui")
+
+-- THEME
+local THEME = {
+    Primary = Color3.fromRGB(140, 82, 255),
+    Background = Color3.fromRGB(29, 24, 40),
+    Panel = Color3.fromRGB(39, 34, 50),
+    Text = Color3.fromRGB(242, 242, 255)
+}
+
+-- helper
+local function styleCorner(inst, radius)
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, radius or 8)
+    c.Parent = inst
+end
+
+-- remove old if exists
+if CoreGui:FindFirstChild("PurpleGUI") then
+    CoreGui.PurpleGUI:Destroy()
+end
+
+-- ScreenGui
+local screen = Instance.new("ScreenGui")
+screen.Name = "PurpleGUI"
+screen.IgnoreGuiInset = true
+screen.ResetOnSpawn = false
+screen.Parent = CoreGui
+
+-- Main window (medium size)
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 400, 0, 300)
+main.Position = UDim2.new(0.5, -200, 0.5, -150)
+main.BackgroundColor3 = THEME.Panel
+main.Parent = screen
+styleCorner(main, 12)
+
+-- Close Button
+local closeBtn = Instance.new("TextButton")
+closeBtn.Text = "X"
+closeBtn.Size = UDim2.new(0, 25, 0, 25)
+closeBtn.Position = UDim2.new(1, -35, 0, 5)
+closeBtn.BackgroundColor3 = THEME.Primary
+closeBtn.TextColor3 = Color3.new(1,1,1)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 16
+closeBtn.Parent = main
+styleCorner(closeBtn, 6)
+
+-- Content area
+local content = Instance.new("Frame")
+content.Size = UDim2.new(1, -20, 1, -40)
+content.Position = UDim2.new(0, 10, 0, 35)
+content.BackgroundColor3 = THEME.Background
+content.Parent = main
+styleCorner(content, 8)
+
+-- Example text
+local lbl = Instance.new("TextLabel")
+lbl.Text = "Medium Purple GUI (No Tabs)"
+lbl.Size = UDim2.new(1, 0, 0, 30)
+lbl.BackgroundTransparency = 1
+lbl.TextColor3 = THEME.Text
+lbl.Font = Enum.Font.Gotham
+lbl.TextSize = 14
+lbl.Parent = content
+
+-- Small Circle Button (smaller size)
+local circleBtn = Instance.new("TextButton")
+circleBtn.Size = UDim2.new(0, 25, 0, 25) -- smaller circle
+circleBtn.Position = UDim2.new(0, 20, 0.5, -12)
+circleBtn.BackgroundColor3 = THEME.Primary
+circleBtn.Text = "+"
+circleBtn.TextColor3 = Color3.new(1,1,1)
+circleBtn.Font = Enum.Font.GothamBold
+circleBtn.TextSize = 16
+circleBtn.Visible = false
+circleBtn.Parent = screen
+styleCorner(circleBtn, 12) -- makes it a small circle
+
+-- Close action
+closeBtn.MouseButton1Click:Connect(function()
+    main.Visible = false
+    circleBtn.Visible = true
+end)
+
+-- Circle action
+circleBtn.MouseButton1Click:Connect(function()
+    main.Visible = true
+    circleBtn.Visible = false
+end)
